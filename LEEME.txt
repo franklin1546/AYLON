@@ -1,0 +1,168 @@
+==============================================================
+  DISEÑO NUEVO (diciembre 2026)
+==============================================================
+
+  Todas las páginas usan la misma letra (Montserrat), colores,
+  menú, pie de página y efectos que la página de inicio.
+
+  - css/inicio.css   → diseño de la página de inicio
+  - css/aylon.css    → diseño de las demás páginas
+  - fonts/           → la letra Montserrat
+  - img/inicio/      → fotos de la página de inicio
+
+  FOTO EN GRANDE: al tocar la imagen de cualquier tarjeta se abre
+  en grande con su precio y el botón de WhatsApp. En PDF dice
+  "Vista previa del PDF" (no hace falta tener los PDF hechos).
+
+  DEMOS DE INVITACIÓN WEB (6 diseños distintos):
+    Páginas Web:   demo-boda.html  (clásico con arco)
+                   demo-xv.html    (estilo revista, telón de entrada)
+                   demo-cumple.html (neón con carrete de fotos)
+    Interactivas:  demo-album.html  (boda, álbum de polaroids e historia)
+                   demo-cuento.html (XV, cuento de princesas)
+                   demo-vip.html    (cumpleaños, boleto VIP)
+  Se abren con el botón "Ver demo en vivo". Nombres, fecha, lugares
+  y fotos se cambian al inicio de cada archivo (window.DEMO = {...}).
+  Fotos: img/demos/   Música: audio/
+  Para poner el botón en otro diseño, en js/datos.js agrégale
+      demo: "demo-album.html"   (o la que quieras).
+
+  CATERING: no muestra precios; se cotiza por WhatsApp.
+
+  IMÁGENES DE MUESTRA (img/relleno/):
+  Donde todavía no tienes imagen sale una de muestra.
+  Cuando guardas TU imagen con su nombre (ver lista de abajo),
+  la tuya aparece sola en lugar de la de muestra.
+  No borres la carpeta img/relleno/.
+
+  REDES SOCIALES: abre  js/config.js  y pega tus enlaces en
+      redes: { instagram: "...", facebook: "...", tiktok: "..." }
+  Salen solos en el pie de TODAS las páginas (también el inicio).
+  Mientras una red no tenga enlace, su ícono no se muestra.
+
+  WHATSAPP: ya está puesto el 7083-9569 en js/config.js.
+
+  VIDEOS DE MUESTRA: ya están en videos/video/ (XV, cumpleaños,
+  infantil y boda). Los otros 4 salen cuando guardes sus .mp4.
+
+  PARA SUBIR AL SERVIDOR: sube la carpeta completa tal cual
+  (todos los .html y las carpetas css, js, fonts, img y videos).
+
+
+==============================================================
+  AYLON — GUÍA RÁPIDA DE LA PÁGINA
+==============================================================
+
+1) WHATSAPP (lo primero)
+   Abre  js/config.js  y cambia:
+       principal:  "503XXXXXXXX"   → tu número principal
+       secundario: "503YYYYYYYY"   → tu segundo número
+   El secundario se usa en Decoraciones, Camisetas, Catering y Alquiler.
+   Para cambiar eso, en js/datos.js busca  whatsapp: "secundario"
+   y bórralo (o agrégalo en otra página).
+
+2) TEXTOS, PRECIOS Y DISEÑOS
+   Todo está en  js/datos.js , separado por página.
+   Para agregar un diseño, copia un bloque { ... } y cambia los datos.
+   La página Nosotros se edita directo en  nosotros.html .
+
+3) IMÁGENES
+   Mientras una imagen no exista, la página muestra un cuadro de
+   color con la ruta exacta donde debe ir. Solo guarda tu archivo
+   con ESE nombre y en ESA carpeta, y aparece solo.
+   Cuando termines, en js/config.js pon  mostrarRutas: false
+   para que ya no se vean las rutas.
+
+   Si tu imagen es .png en vez de .jpg, cambia la extensión en
+   js/datos.js (o guárdala como .jpg).
+
+   Tamaños recomendados:
+     Portadas (img/hero/)              1200 × 600 px
+     Tarjetas de catálogo              1200 × 700 px
+     Camisetas y decoraciones          800 × 600 px
+     Nosotros (galería)                600 × 600 px
+
+4) VIDEOS DE MUESTRA (página Invitaciones en Video)
+   Al tocar ▶ se abre el video. Puedes:
+     a) Guardar un .mp4 en la ruta indicada (ej. videos/video/xv-anos.mp4)
+     b) O usar YouTube: en js/datos.js agrega al diseño
+        video: "https://youtu.be/XXXXXXXXXXX"
+   Recomendación: videos cortos y livianos (menos de 10 MB cada uno).
+
+
+==============================================================
+  LISTA DE ARCHIVOS QUE ESPERA CADA PÁGINA
+==============================================================
+
+PORTADAS
+  img/hero/invitacion-digital.jpg
+  img/hero/invitacion-video.jpg
+  img/hero/invitacion-interactiva.jpg
+  img/hero/redes-sociales.jpg
+  img/hero/pagina-web.jpg
+  img/hero/invitacion-pdf.jpg
+  img/hero/camisetas.jpg
+  img/hero/decoraciones.jpg
+  img/hero/catalogo.jpg
+
+INVITACIÓN DIGITAL  (img/digital/)
+  rosas-de-ensueno.jpg · elegant-gold.jpg · elegancia-natural.jpg
+  un-dulce-bebe.jpg · pequeno-aventurero.jpg · noche-magica.jpg
+  lila-glamour.jpg · pequeno-explorador.jpg
+
+INVITACIONES EN VIDEO  (img/video/  y  videos/video/)
+  Animados:   animado-xv-anos · animado-cumpleanos
+              animado-baby-shower · animado-infantil
+  Con fotos:  fotos-boda · fotos-graduacion
+              fotos-aniversario · fotos-evento
+  (.jpg para la imagen y .mp4 para el video, mismo nombre)
+  En js/datos.js, cada video tiene  tipo: "animado"  o  tipo: "normal".
+
+INVITACIONES INTERACTIVAS  (img/interactivas/)
+  royal-xv.jpg · black-and-gold.jpg · elegancia-natural.jpg
+  un-dulce-bebe.jpg · pequeno-aventurero.jpg · noche-magica.jpg
+  xv-clasico.jpg · evento-profesional.jpg
+
+REDES SOCIALES  (img/redes/)
+  pack-xv-anos.jpg · pack-cumpleanos.jpg · pack-bodas.jpg
+  pack-baby-shower.jpg · pack-graduacion.jpg · pack-infantiles.jpg
+  pack-aniversarios.jpg · pack-eventos.jpg
+
+PÁGINAS WEB  (img/web/)
+  web-bodas.jpg · web-xv-anos.jpg · web-cumpleanos.jpg
+  web-baby-shower.jpg · web-graduaciones.jpg · web-infantiles.jpg
+  web-aniversarios.jpg · web-eventos.jpg
+
+INVITACIONES EN PDF  (img/pdf/)
+  boda-elegante.jpg · xv-rosa-elegante.jpg · cumpleanos-infantil.jpg
+  baby-shower-nino.jpg · graduacion.jpg · infantil-lunares.jpg
+  aniversario.jpg · evento-especial.jpg
+
+CAMISETAS  (img/camisetas/)
+  cumpleanos.jpg · xv-anos.jpg · bodas.jpg · graduaciones.jpg
+  familia.jpg · tematicas.jpg · aniversarios.jpg · baby-shower.jpg
+  casuales.jpg · autos.jpg · parejas.jpg · negocios.jpg
+  idea-diferente.jpg  (la del recuadro grande de abajo)
+
+DECORACIONES  (img/decoraciones/)
+  decoracion-xv.jpg · decoracion-cumpleanos.jpg · decoracion-bodas.jpg
+  decoracion-baby-shower.jpg · centros-xv.jpg · centros-cumpleanos.jpg
+  centros-bodas.jpg · centros-baby-shower.jpg
+
+CATERING  (img/catering/)   — portada: img/hero/catering.jpg
+  menu-clasico.jpg · menu-premium.jpg · menu-gourmet.jpg
+  menu-empresarial.jpg · menu-bocadillos.jpg · menu-desayunos.jpg
+  menu-buffet.jpg · mesa-de-postres.jpg
+  Galería: galeria-1.jpg … galeria-5.jpg  (600 × 600 px)
+
+ALQUILER DE MOBILIARIO  (img/alquiler/)   — portada: img/hero/alquiler.jpg
+  mesas-redondas.jpg · mesas-rectangulares.jpg · silla-tiffany.jpg
+  silla-plegable.jpg · manteles.jpg · copas-y-vasos.jpg
+  platos-y-cubiertos.jpg · centros-de-mesa.jpg
+  Paquetes: paquete-clasico.jpg · paquete-premium.jpg
+            paquete-corporativo.jpg · paquete-todo-incluido.jpg
+  Galería: montaje-1.jpg … montaje-6.jpg  (600 × 600 px)
+
+NOSOTROS  (img/nosotros/)
+  portada.jpg · historia.jpg
+  trabajo-1.jpg · trabajo-2.jpg · trabajo-3.jpg · trabajo-4.jpg · trabajo-5.jpg

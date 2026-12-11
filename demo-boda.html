@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Invitación web | Demo AYLON</title>
+    <meta name="description" content="Demo de invitación web interactiva hecha por AYLON.">
+    <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="css/demo.css">
+
+    <!-- Colores de esta demo -->
+    <style>:root { --fondo:#fbf7f0; --tinta:#3b2f25; --titulo:#5a4330; --suave:#7d6b5a; --acento:#b08a4a; --boton-texto:#fff; --tarjeta:#fffdf8; --borde:#eadfcd; --sobre-1:#fffaf0; --sobre-2:#e9dcc3; --sobre-texto:#5a4330; --particula:#e8c9c4; }</style>
+
+    <!-- =========================================================
+         DATOS DE ESTA INVITACIÓN (nombres, fecha, lugares, fotos)
+         Cambia lo que está entre comillas.
+    ========================================================== -->
+    <script>
+        window.DEMO = {
+        "tituloPestana": "Andrea & Carlos · Nuestra Boda | Demo AYLON",
+        "nombreCorto": "Boda Andrea & Carlos",
+        "antes": "Nos casamos",
+        "nombres": "Andrea<br>&amp; Carlos",
+        "dia": "17",
+        "mes": "Abril 2027",
+        "frase": "Con la bendición de Dios y de nuestros padres, queremos compartir contigo el día más feliz de nuestras vidas.",
+        "padresTitulo": "Con la bendición de nuestros padres",
+        "padres1": "<h3 class='letra'>Padres de la novia</h3><p>Roberto Martínez<br>Lucía de Martínez</p>",
+        "padres2": "<h3 class='letra'>Padres del novio</h3><p>Javier Peña<br>Carmen de Peña</p>",
+        "vestimenta": "Formal",
+        "vestimentaTexto": "Te pedimos evitar el color blanco, reservado para la novia.",
+        "regalosTitulo": "Lluvia de sobres",
+        "regalosTexto": "Tu presencia es nuestro mejor regalo. Si deseas tener un detalle con nosotros, habrá una caja para sobres en la recepción.",
+        "finalTitulo": "¡Te esperamos!",
+        "finalTexto": "Gracias por ser parte de nuestra historia.",
+        "fechaISO": "2027-04-17T16:00:00-06:00",
+        "particula": "❀",
+        "fondoImg": "img/demos/b_g5.jpg",
+        "cita": "Dos caminos que hoy se vuelven uno solo. Gracias por ser parte de nuestra historia.",
+        "citaAutor": "Andrea &amp; Carlos",
+        "hashtag": "#AndreaYCarlos2027",
+        "programa": [
+                [
+                        "4:00 PM",
+                        "⛪",
+                        "Ceremonia religiosa"
+                ],
+                [
+                        "5:30 PM",
+                        "📸",
+                        "Sesión de fotos"
+                ],
+                [
+                        "6:00 PM",
+                        "🥂",
+                        "Recepción y brindis"
+                ],
+                [
+                        "7:00 PM",
+                        "💃",
+                        "Primer baile"
+                ],
+                [
+                        "7:30 PM",
+                        "🍽️",
+                        "Cena"
+                ],
+                [
+                        "8:30 PM",
+                        "🎉",
+                        "¡A bailar!"
+                ]
+        ],
+        "momentos": [
+                {
+                        "icono": "⛪",
+                        "titulo": "Ceremonia",
+                        "hora": "4:00 P. M.",
+                        "lugar": "Parroquia San Juan Bautista",
+                        "direccion": "Cojutepeque, Cuscatlán"
+                },
+                {
+                        "icono": "🥂",
+                        "titulo": "Recepción",
+                        "hora": "6:00 P. M.",
+                        "lugar": "Salón Las Flores",
+                        "direccion": "Cojutepeque, Cuscatlán"
+                }
+        ],
+        "galeria": [
+                "img/demos/b_g5.jpg",
+                "img/demos/b_g2.jpg",
+                "img/demos/n_b3.jpg",
+                "img/demos/b_g3.jpg",
+                "img/demos/n_b4.jpg",
+                "img/demos/b_g6.jpg"
+        ]
+};
+    </script>
+</head>
+
+<body>
+
+    <!-- Barra de AYLON (solo en la demo) -->
+    <div class="barra-demo">
+        <a href="index.html" class="volver">← AYLON</a>
+        <span>✨ Esta es una invitación de muestra</span>
+        <a href="#" class="pedir" data-cotizar>Quiero una así</a>
+    </div>
+
+    <!-- Sobre de entrada -->
+    <div id="sobre">
+        <div>
+            <div class="sello">💍</div>
+            <small data-d="antes"></small>
+            <h1 class="letra" data-d="nombres"></h1>
+            <button id="abrir">Abrir invitación ✉</button>
+        </div>
+    </div>
+
+    <div id="lluvia" aria-hidden="true"></div>
+
+    <audio id="musica" src="audio/musica-boda.m4a" loop preload="none"></audio>
+    <button id="boton-musica" aria-label="Reproducir música">♫</button>
+
+
+    <main>
+
+        <!-- PORTADA -->
+        <div class="portada-envoltura">
+        <div class="portada-fondo" aria-hidden="true"></div>
+        <header class="portada envoltura">
+            <div class="arco revelar"><img src="img/demos/b_hero.jpg" alt=""></div>
+            <div class="portada-texto revelar">
+                <p class="antes" data-d="antes"></p>
+                <h1 class="nombres letra" data-d="nombres"></h1>
+                <div class="fecha-grande"><span>Sábado</span><b data-d="dia"></b><span data-d="mes"></span></div>
+                <p class="frase" data-d="frase"></p>
+                <div class="acciones">
+                    <a href="#rsvp" class="boton">Confirmar asistencia</a>
+                    <a href="#" id="calendario" class="boton linea">📅 Agregar a mi calendario</a>
+                </div>
+                <a href="#cuenta" class="bajar">Desliza ↓</a>
+            </div>
+        </header>
+        </div>
+
+
+        <!-- CUENTA REGRESIVA -->
+        <section id="cuenta">
+            <div class="envoltura">
+                <div class="seccion-titulo revelar"><h2 class="letra">Faltan</h2></div>
+                <div class="cuenta revelar">
+                    <div class="tarjeta-suave"><b id="c-d">0</b><small>Días</small></div>
+                    <div class="tarjeta-suave"><b id="c-h">00</b><small>Horas</small></div>
+                    <div class="tarjeta-suave"><b id="c-m">00</b><small>Minutos</small></div>
+                    <div class="tarjeta-suave"><b id="c-s">00</b><small>Segundos</small></div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- FRASE -->
+        <section>
+            <div class="envoltura">
+                <p class="cita revelar"><span data-d="cita"></span><small data-d="citaAutor"></small></p>
+            </div>
+        </section>
+
+
+        <!-- PADRES -->
+        <section>
+            <div class="envoltura">
+                <div class="seccion-titulo revelar"><h2 class="letra" data-d="padresTitulo"></h2></div>
+                <div class="padres">
+                    <div class="tarjeta-suave revelar" data-d="padres1"></div>
+                    <div class="tarjeta-suave revelar" data-d="padres2"></div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- PROGRAMA -->
+        <section>
+            <div class="envoltura">
+                <div class="seccion-titulo revelar"><h2 class="letra">Programa</h2><p>Así viviremos este día.</p></div>
+                <ol id="programa"></ol>
+            </div>
+        </section>
+
+
+        <!-- DÓNDE Y CUÁNDO -->
+        <section>
+            <div class="envoltura">
+                <div class="seccion-titulo revelar"><h2 class="letra">¿Dónde y cuándo?</h2><p>Toca “Cómo llegar” para abrir el mapa.</p></div>
+                <div id="itinerario"></div>
+            </div>
+        </section>
+
+
+        <!-- VESTIMENTA Y REGALOS -->
+        <section>
+            <div class="envoltura dos">
+                <div class="tarjeta-suave revelar">
+                    <span class="grande">👗</span>
+                    <h3>Código de vestimenta</h3>
+                    <p><strong data-d="vestimenta"></strong><br><span data-d="vestimentaTexto"></span></p>
+                    <div class="colores"><i style="background:#3b2f25"></i><i style="background:#b08a4a"></i><i style="background:#8a9a7b"></i></div>
+                </div>
+                <div class="tarjeta-suave revelar">
+                    <span class="grande">💌</span>
+                    <h3 data-d="regalosTitulo"></h3>
+                    <p data-d="regalosTexto"></p>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- GALERÍA -->
+        <section>
+            <div class="envoltura">
+                <div class="seccion-titulo revelar"><h2 class="letra">Galería</h2><p>Toca una foto para verla en grande.</p></div>
+                <div id="galeria"></div>
+            </div>
+        </section>
+
+
+        <!-- HASHTAG -->
+        <section>
+            <div class="envoltura">
+                <div class="hashtag tarjeta-suave revelar">
+                    <span style="font-size:40px">📸</span>
+                    <small class="antes">Comparte tus fotos con</small>
+                    <b data-d="hashtag"></b>
+                    <p>Usa este hashtag en Instagram, Facebook y TikTok para guardar todos los recuerdos juntos.</p>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- CONFIRMAR ASISTENCIA -->
+        <section id="rsvp">
+            <div class="envoltura">
+                <div class="seccion-titulo revelar"><h2 class="letra">Confirma tu asistencia</h2><p>Tu respuesta llega directo por WhatsApp.</p></div>
+
+                <form id="confirmar" class="tarjeta-suave revelar">
+                    <label>Tu nombre
+                        <input type="text" name="nombre" placeholder="Ej. Familia Hernández" autocomplete="name">
+                    </label>
+
+                    <div class="opciones" role="radiogroup" aria-label="¿Asistirás?">
+                        <label><input type="radio" name="asiste" value="si" checked><span>¡Sí, ahí estaré!</span></label>
+                        <label><input type="radio" name="asiste" value="no"><span>No podré ir</span></label>
+                    </div>
+
+                    <label id="campo-personas">¿Cuántas personas?
+                        <select name="personas">
+                            <option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option>
+                        </select>
+                    </label>
+
+                    <label>Mensaje (opcional)
+                        <textarea name="mensaje" rows="3" placeholder="Escribe unas palabras…"></textarea>
+                    </label>
+
+                    <button class="boton" type="submit">Enviar confirmación</button>
+                    <p id="gracias" hidden>¡Gracias! Se abrió WhatsApp con tu confirmación.</p>
+                    <p class="nota">En la demo la respuesta llega a AYLON. En tu invitación, te llega a ti.</p>
+                </form>
+            </div>
+        </section>
+
+
+        <!-- FINAL -->
+        <section class="final">
+            <div class="envoltura revelar">
+                <h2 class="letra" data-d="finalTitulo"></h2>
+                <p data-d="finalTexto"></p>
+                <a href="#rsvp" class="boton">Confirmar asistencia</a>
+                <span class="hecho">Invitación hecha por <a href="#" data-cotizar>AYLON · Eventos &amp; diseño creativo</a></span>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Foto en grande -->
+    <div id="visor" role="dialog" aria-label="Foto en grande">
+        <button id="visor-x" aria-label="Cerrar">×</button>
+        <button id="visor-ant" aria-label="Foto anterior">‹</button>
+        <img id="visor-img" src="" alt="">
+        <button id="visor-sig" aria-label="Foto siguiente">›</button>
+    </div>
+
+    <script src="js/config.js"></script>
+    <script src="js/demo.js"></script>
+</body>
+</html>

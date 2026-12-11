@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mis XV Años · Valeria | Demo AYLON</title>
+    <meta name="description" content="Demo de invitación web interactiva hecha por AYLON.">
+    <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="css/demo.css">
+
+    <!-- Diseño propio de esta demo -->
+    <style>
+@font-face { font-family: "Cardo"; src: url("fonts/cardo.woff") format("woff"); font-display: swap; }
+@font-face { font-family: "Cardo"; src: url("fonts/cardo-italic.woff") format("woff"); font-style: italic; font-display: swap; }
+@font-face { font-family: "Anton"; src: url("fonts/anton.woff") format("woff"); font-display: swap; }
+@font-face { font-family: "LoraR"; src: url("fonts/lora.woff") format("woff"); font-weight: 400 700; font-display: swap; }
+
+:root { --fondo:#fff7fb; --tinta:#3a1631; --titulo:#7d1650; --suave:#7a5470; --acento:#c2477f; --boton-texto:#fff; --tarjeta:#fff; --borde:#f1d3e2; --particula:#e7a8c9; --vino:#4a0f33; }
+.letra, h1, h2, h3 { font-family: "Cardo", Georgia, serif; font-style: italic; font-weight: 400; }
+
+/* entrada: telón que se abre */
+#sobre { background: none; padding: 0; }
+.telon { position: absolute; top: 0; bottom: 0; width: 50.5%; background: repeating-linear-gradient(90deg, #6d1446 0 26px, #85205a 26px 46px, #6d1446 46px 70px); box-shadow: inset 0 -60px 80px rgba(0,0,0,.35); transition: transform 1.5s cubic-bezier(.7,0,.3,1); }
+.telon.izq { left: 0; } .telon.der { right: 0; }
+.abierta .telon.izq { transform: translateX(-100%); } .abierta .telon.der { transform: translateX(100%); }
+.abierta #sobre { opacity: 1; transform: none; }
+.telon-texto { position: relative; z-index: 2; text-align: center; color: #fbe3ef; transition: opacity .5s; }
+.abierta .telon-texto { opacity: 0; }
+.telon-texto .corona { font-size: 54px; }
+.telon-texto small { letter-spacing: 6px; text-transform: uppercase; font-size: 12px; }
+.telon-texto h1 { font-size: clamp(56px, 11vw, 110px); line-height: 1; margin: 6px 0 26px; color: #fff; }
+#abrir { background: #f3d98a; color: #4a0f33; }
+
+/* portada estilo revista */
+.revista { display: grid; grid-template-columns: 1.15fr 1fr; min-height: 100vh; }
+.revista-foto { position: relative; overflow: hidden; }
+.revista-foto img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 15%; }
+.revista-foto::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, transparent 70%, var(--fondo)); }
+.revista-texto { display: flex; flex-direction: column; justify-content: center; padding: 90px 6vw 50px 3vw; }
+.revista-texto .edicion { display: flex; justify-content: space-between; font-size: 11px; letter-spacing: 3px; text-transform: uppercase; color: var(--suave); border-bottom: 1px solid var(--borde); padding-bottom: 10px; }
+.xv-grande { font-size: clamp(120px, 15vw, 220px); line-height: .8; color: var(--acento); margin-top: 30px; letter-spacing: -6px; }
+.revista-texto h1 { font-size: clamp(54px, 6vw, 92px); line-height: 1; color: var(--titulo); margin: 4px 0 18px; }
+.revista-texto .frase { margin: 0; text-align: left; max-width: 430px; font-size: 15.5px; }
+.ficha { display: grid; grid-template-columns: repeat(3, auto); justify-content: start; gap: 0 26px; margin: 28px 0; }
+.ficha div { border-left: 2px solid var(--acento); padding-left: 12px; }
+.ficha small { display: block; font-size: 10.5px; letter-spacing: 2px; text-transform: uppercase; color: var(--suave); }
+.ficha b { font-size: 18px; color: var(--titulo); }
+.acciones { justify-content: flex-start; }
+
+/* cuenta en franja */
+.franja { background: var(--vino); color: #fbe3ef; padding: 46px 0; }
+.franja .seccion-titulo h2 { color: #fff; } .franja .seccion-titulo::after { color: #f3d98a; }
+.franja .cuenta div { background: transparent; border: 0; box-shadow: none; border-right: 1px solid rgba(255,255,255,.2); border-radius: 0; }
+.franja .cuenta div:last-child { border: 0; }
+.franja .cuenta b { color: #f3d98a; font-family: "Cardo", serif; font-size: 58px; font-weight: 400; }
+.franja .cuenta small { color: #fbe3ef; }
+
+/* familia sin tarjetas */
+.familia { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 30px; max-width: 860px; margin: 0 auto; text-align: center; }
+.familia .linea-v { width: 1px; height: 120px; background: var(--acento); }
+.familia h3 { font-size: 30px; color: var(--titulo); } .familia p { line-height: 1.9; }
+
+/* programa horizontal */
+#programa { display: grid; grid-template-columns: repeat(6, 1fr); gap: 10px; max-width: none; }
+#programa::before { left: 0; right: 0; top: 74px; bottom: auto; width: auto; height: 1.5px; background: var(--acento); }
+#programa li { grid-template-columns: 1fr; text-align: center; gap: 10px; margin: 0; }
+.p-hora { text-align: center; order: 1; font-size: 13px; } .p-punto { order: 2; background: #fff; } .p-texto { order: 3; font-family: "Cardo", serif; font-size: 22px; }
+
+/* galería tipo revista */
+#galeria { grid-template-columns: repeat(4, 1fr); grid-auto-rows: 210px; }
+#galeria .foto img { height: 100%; aspect-ratio: auto; }
+#galeria .foto:nth-child(1) { grid-column: span 2; grid-row: span 2; }
+#galeria .foto { border-radius: 4px; }
+
+/* vestimenta partida */
+.partida { display: grid; grid-template-columns: 1fr 1fr; align-items: stretch; }
+.partida img { width: 100%; height: 100%; min-height: 380px; object-fit: cover; }
+.partida > div { padding: 60px 8%; display: flex; flex-direction: column; justify-content: center; background: #fff; }
+.partida h3 { font-size: 40px; color: var(--titulo); } .partida p { line-height: 1.8; color: var(--suave); margin: 8px 0 18px; }
+.colores { justify-content: flex-start; }
+
+#rsvp { background: linear-gradient(180deg, var(--fondo), #f6dbe8); }
+
+@media (max-width: 860px) {
+    .revista { grid-template-columns: 1fr; }
+    .revista-foto { height: 68vh; }
+    .revista-foto::after { background: linear-gradient(180deg, transparent 60%, var(--fondo)); }
+    .revista-texto { padding: 10px 7% 40px; text-align: center; }
+    .revista-texto .frase { text-align: center; margin: 0 auto; }
+    .xv-grande { margin-top: -70px; position: relative; }
+    .revista-texto .edicion { display: none; }
+    .ficha { justify-content: center; gap: 0 14px; } .ficha b { font-size: 15px; }
+    .acciones { justify-content: center; }
+    .familia { grid-template-columns: 1fr; } .familia .linea-v { width: 80px; height: 1px; margin: 0 auto; }
+    #programa { grid-template-columns: repeat(3, 1fr); row-gap: 30px; } #programa::before { display: none; }
+    #galeria { grid-template-columns: 1fr 1fr; grid-auto-rows: 160px; }
+    .partida { grid-template-columns: 1fr; } .partida img { min-height: 260px; }
+    .franja .cuenta b { font-size: 36px; }
+}
+
+    </style>
+
+    <!-- =========================================================
+         DATOS DE ESTA INVITACIÓN (nombres, fecha, lugares, fotos)
+         Cambia lo que está entre comillas.
+    ========================================================== -->
+    <script>
+        window.DEMO = {
+        "tituloPestana": "Mis XV Años · Valeria | Demo AYLON",
+        "nombreCorto": "XV Años de Valeria",
+        "nombreDemo": "XV Años · Revista",
+        "fechaISO": "2027-03-20T19:00:00-06:00",
+        "momentos": [
+                {
+                        "icono": "⛪",
+                        "titulo": "Misa de acción de gracias",
+                        "hora": "5:00 P. M.",
+                        "lugar": "Iglesia Santa Ana",
+                        "direccion": "Cojutepeque, Cuscatlán"
+                },
+                {
+                        "icono": "💃",
+                        "titulo": "Recepción",
+                        "hora": "7:00 P. M.",
+                        "lugar": "Salón Real del Valle",
+                        "direccion": "Cojutepeque, Cuscatlán"
+                }
+        ],
+        "programa": [
+                [
+                        "5:00 PM",
+                        "⛪",
+                        "Misa"
+                ],
+                [
+                        "7:00 PM",
+                        "✨",
+                        "Entrada"
+                ],
+                [
+                        "7:30 PM",
+                        "👑",
+                        "Corona"
+                ],
+                [
+                        "7:45 PM",
+                        "💃",
+                        "Vals"
+                ],
+                [
+                        "8:15 PM",
+                        "🍽️",
+                        "Cena"
+                ],
+                [
+                        "9:00 PM",
+                        "🎉",
+                        "Fiesta"
+                ]
+        ],
+        "galeria": [
+                "img/demos/x_g4.jpg",
+                "img/demos/x_g3.jpg",
+                "img/demos/x_g1.jpg",
+                "img/demos/n_x6.jpg",
+                "img/demos/x_g2.jpg"
+        ],
+        "particula": "✦"
+};
+    </script>
+</head>
+
+<body>
+
+    <div class="barra-demo">
+        <a href="index.html" class="volver">← AYLON</a>
+        <span>✨ Esta es una invitación de muestra</span>
+        <a href="#" class="pedir" data-cotizar>Quiero una así</a>
+    </div>
+
+    <div id="sobre">
+        <div class="telon izq"></div><div class="telon der"></div>
+        <div class="telon-texto">
+            <div class="corona">👑</div>
+            <small>Mis XV Años</small>
+            <h1 class="letra">Valeria</h1>
+            <button id="abrir">Abrir invitación ✨</button>
+        </div>
+    </div>
+    <div id="lluvia" aria-hidden="true"></div>
+
+    <audio id="musica" src="audio/musica-xv.m4a" loop preload="none"></audio>
+    <button id="boton-musica" aria-label="Reproducir música">♫</button>
+
+    <main>
+        <header class="revista">
+            <div class="revista-foto"><img src="img/demos/x_hero.jpg" alt=""></div>
+            <div class="revista-texto revelar">
+                <div class="edicion"><span>Edición especial</span><span>Marzo · 2027</span></div>
+                <div class="xv-grande letra">XV</div>
+                <h1>Valeria López</h1>
+                <p class="frase">Hay momentos que se esperan toda la vida. Acompáñame a celebrar una noche mágica que quiero compartir contigo.</p>
+                <div class="ficha">
+                    <div><small>Fecha</small><b>Sáb 20 · Mar</b></div>
+                    <div><small>Hora</small><b>7:00 p. m.</b></div>
+                    <div><small>Lugar</small><b>Real del Valle</b></div>
+                </div>
+                <div class="acciones">
+                    <a href="#rsvp" class="boton">Confirmar asistencia</a>
+                    <a href="#" id="calendario" class="boton linea">📅 Agregar al calendario</a>
+                </div>
+            </div>
+        </header>
+
+        <section class="franja">
+            <div class="envoltura">
+                <div class="seccion-titulo revelar"><h2>Cuenta regresiva</h2></div>
+                <div class="cuenta revelar">
+                    <div class="tarjeta-suave"><b class="c-d">0</b><small>Días</small></div>
+                    <div class="tarjeta-suave"><b class="c-h">00</b><small>Horas</small></div>
+                    <div class="tarjeta-suave"><b class="c-m">00</b><small>Min</small></div>
+                    <div class="tarjeta-suave"><b class="c-s">00</b><small>Seg</small></div>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <div class="envoltura">
+                <div class="seccion-titulo revelar"><h2>Con el amor de mi familia</h2></div>
+                <div class="familia revelar">
+                    <div><h3>Mis padres</h3><p>Ernesto López<br>Gabriela de López</p></div>
+                    <span class="linea-v"></span>
+                    <div><h3>Mis padrinos</h3><p>Ricardo Hernández<br>Patricia de Hernández</p></div>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <div class="envoltura">
+                <div class="seccion-titulo revelar"><h2>La noche</h2><p>Así viviremos este día.</p></div>
+                <ol id="programa"></ol>
+            </div>
+        </section>
+
+        <section>
+            <div class="envoltura">
+                <div class="seccion-titulo revelar"><h2>¿Dónde y cuándo?</h2></div>
+                <div id="itinerario"></div>
+            </div>
+        </section>
+
+        <section class="partida revelar">
+            <img src="img/demos/x_g5.jpg" alt="">
+            <div>
+                <h3>Código de vestimenta</h3>
+                <p><strong>Formal.</strong> El color lila está reservado para la quinceañera.</p>
+                <div class="colores"><i style="background:#2a0f45"></i><i style="background:#c2477f"></i><i style="background:#c9a24b"></i></div>
+                <h3 style="margin-top:30px">Lluvia de sobres</h3>
+                <p>Tu presencia es mi mejor regalo. Si deseas tener un detalle, habrá una caja para sobres en la recepción.</p>
+            </div>
+        </section>
+
+        <section>
+            <div class="envoltura">
+                <div class="seccion-titulo revelar"><h2>Mi sesión de fotos</h2><p>Toca una foto para verla en grande. Comparte las tuyas con <b>#LosXVdeValeria</b></p></div>
+                <div id="galeria" data-estilo="cuadricula"></div>
+            </div>
+        </section>
+
+        <section id="rsvp" class="">
+            <div class="envoltura">
+                <div class="seccion-titulo revelar"><h2 class="letra">Confirma tu asistencia</h2><p>Tu respuesta llega directo por WhatsApp.</p></div>
+                <form id="confirmar" class="tarjeta-suave revelar">
+                    <label>Tu nombre
+                        <input type="text" name="nombre" placeholder="Ej. Familia Hernández" autocomplete="name">
+                    </label>
+                    <div class="opciones" role="radiogroup" aria-label="¿Asistirás?">
+                        <label><input type="radio" name="asiste" value="si" checked><span>¡Sí, ahí estaré!</span></label>
+                        <label><input type="radio" name="asiste" value="no"><span>No podré ir</span></label>
+                    </div>
+                    <label id="campo-personas">¿Cuántas personas?
+                        <select name="personas"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option></select>
+                    </label>
+                    <label>Mensaje (opcional)
+                        <textarea name="mensaje" rows="3" placeholder="Escribe unas palabras…"></textarea>
+                    </label>
+                    <button class="boton" type="submit">Enviar confirmación</button>
+                    <p id="gracias" hidden>¡Gracias! Se abrió WhatsApp con tu confirmación.</p>
+                    <p class="nota">En la demo la respuesta llega a AYLON. En tu invitación, te llega a ti.</p>
+                </form>
+            </div>
+        </section>
+
+        <section class="final">
+            <div class="envoltura revelar">
+                <h2 class="letra">¡No faltes!</h2>
+                <p>Será una noche inolvidable y quiero que estés ahí.</p>
+                <a href="#rsvp" class="boton">Confirmar asistencia</a>
+                <span class="hecho">Invitación hecha por <a href="#" data-cotizar>AYLON · Eventos &amp; diseño creativo</a></span>
+            </div>
+        </section>
+    </main>
+
+    <div id="visor" role="dialog" aria-label="Foto en grande">
+        <button id="visor-x" aria-label="Cerrar">×</button>
+        <button id="visor-ant" aria-label="Foto anterior">‹</button>
+        <img id="visor-img" src="" alt="">
+        <button id="visor-sig" aria-label="Foto siguiente">›</button>
+    </div>
+
+    <script src="js/config.js"></script>
+    <script src="js/demo.js"></script>
+</body>
+</html>

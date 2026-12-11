@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cumpleaños 25 de Daniela | Demo AYLON</title>
+    <meta name="description" content="Demo de invitación web interactiva hecha por AYLON.">
+    <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="css/demo.css">
+
+    <!-- Diseño propio de esta demo -->
+    <style>
+@font-face { font-family: "Cardo"; src: url("fonts/cardo.woff") format("woff"); font-display: swap; }
+@font-face { font-family: "Cardo"; src: url("fonts/cardo-italic.woff") format("woff"); font-style: italic; font-display: swap; }
+@font-face { font-family: "Anton"; src: url("fonts/anton.woff") format("woff"); font-display: swap; }
+@font-face { font-family: "LoraR"; src: url("fonts/lora.woff") format("woff"); font-weight: 400 700; font-display: swap; }
+
+:root { --fondo:#0d0912; --tinta:#f3ece0; --titulo:#f6dc96; --suave:#bdb2a4; --acento:#e0b85e; --boton-texto:#1a1208; --tarjeta:#17111f; --borde:#33283f; --particula:#e0b85e; --neon:#ff5fd2; }
+.letra, h2 { font-family: "Lora", Georgia, serif; font-style: italic; font-weight: 500; }
+.neon { color: #fff; text-shadow: 0 0 6px #fff, 0 0 18px var(--neon), 0 0 42px var(--neon); }
+.neon-oro { color: #fff6dc; text-shadow: 0 0 6px #fff3c4, 0 0 18px #e0b85e, 0 0 40px #c48a1b; }
+@keyframes parpadeo { 0%,19%,22%,62%,64%,100% { opacity: 1; } 20%,63% { opacity: .35; } }
+
+#sobre { background: radial-gradient(circle at 50% 40%, #241a30, #050307); }
+#sobre .sello { border-color: var(--neon); color: #fff; box-shadow: 0 0 20px var(--neon), inset 0 0 20px var(--neon); }
+#sobre h1 { font-family: "Lora", serif; animation: parpadeo 4s infinite; }
+#abrir { background: transparent; color: #fff; border: 2px solid var(--neon); box-shadow: 0 0 16px var(--neon), inset 0 0 12px var(--neon); }
+
+.escena { position: relative; min-height: 100vh; display: grid; place-items: center; text-align: center; padding: 100px 20px 60px; overflow: hidden; }
+.escena .numero { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -54%); font-family: "Anton", sans-serif; font-size: min(70vw, 620px); line-height: 1; color: transparent; -webkit-text-stroke: 2px rgba(224, 184, 94, .22); pointer-events: none; }
+.aro { position: relative; width: min(300px, 64vw); aspect-ratio: 1; margin: 0 auto 26px; border-radius: 50%; padding: 8px; background: conic-gradient(from 0deg, #e0b85e, #fff3c4, #c48a1b, #e0b85e); box-shadow: 0 0 40px rgba(224, 184, 94, .45); animation: girar 12s linear infinite; }
+.aro img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; object-position: 50% 15%; animation: girar 12s linear infinite reverse; }
+.escena small { letter-spacing: 6px; text-transform: uppercase; font-size: 12px; color: var(--suave); }
+.escena h1 { font-family: "Lora", serif; font-style: italic; font-weight: 500; font-size: clamp(64px, 11vw, 130px); line-height: 1; margin: 4px 0; animation: parpadeo 6s infinite; }
+.escena .sub { font-family: "Anton", sans-serif; font-size: clamp(22px, 3vw, 30px); letter-spacing: 8px; color: var(--acento); }
+.escena .frase { margin: 16px auto 0; max-width: 520px; }
+
+/* carrete de fotos */
+.carrete-sec { padding: 30px 0 60px; overflow: hidden; }
+#galeria[data-estilo="carrete"] { display: block; overflow: hidden; background: #000; padding: 26px 0; position: relative; transform: rotate(-2deg); margin: 0 -20px; box-shadow: 0 20px 50px rgba(0,0,0,.6); }
+#galeria[data-estilo="carrete"]::before, #galeria[data-estilo="carrete"]::after { content: ""; position: absolute; left: 0; right: 0; height: 14px; background: repeating-linear-gradient(90deg, transparent 0 14px, #e8e0d0 14px 30px, transparent 30px 44px); opacity: .85; z-index: 2; }
+#galeria[data-estilo="carrete"]::before { top: 6px; } #galeria[data-estilo="carrete"]::after { bottom: 6px; }
+.carrete-pista { display: flex; gap: 14px; width: max-content; animation: rodar 40s linear infinite; }
+#galeria[data-estilo="carrete"]:hover .carrete-pista { animation-play-state: paused; }
+@keyframes rodar { to { transform: translateX(-50%); } }
+.carrete-pista .foto { width: 300px; flex: none; border-radius: 4px; background: #111; }
+.carrete-pista .foto img { aspect-ratio: 4 / 3; filter: saturate(1.1); }
+
+.cuenta div { border-color: rgba(255, 95, 210, .5); box-shadow: 0 0 14px rgba(255, 95, 210, .25), inset 0 0 14px rgba(255, 95, 210, .15); }
+.cuenta b { color: #fff; text-shadow: 0 0 10px var(--neon); font-family: "Anton", sans-serif; font-weight: 400; }
+.seccion-titulo h2 { color: var(--titulo); }
+.momento, .tarjeta-suave { box-shadow: 0 0 0 1px var(--borde), 0 20px 40px rgba(0,0,0,.4); }
+.dos h3 { color: var(--titulo); }
+.p-punto { background: #17111f; }
+.final h2 { font-family: "Lora", serif; }
+@media (max-width: 820px) { .carrete-pista .foto { width: 210px; } .escena .sub { letter-spacing: 3px; font-size: 19px; } }
+
+    </style>
+
+    <!-- =========================================================
+         DATOS DE ESTA INVITACIÓN (nombres, fecha, lugares, fotos)
+         Cambia lo que está entre comillas.
+    ========================================================== -->
+    <script>
+        window.DEMO = {
+        "tituloPestana": "Cumpleaños 25 de Daniela | Demo AYLON",
+        "nombreCorto": "Cumpleaños 25 de Daniela",
+        "nombreDemo": "Cumpleaños · Neón",
+        "fechaISO": "2027-05-15T20:00:00-06:00",
+        "momentos": [
+                {
+                        "icono": "🥂",
+                        "titulo": "La fiesta",
+                        "hora": "8:00 P. M.",
+                        "lugar": "Terraza Gold Lounge",
+                        "direccion": "Cojutepeque, Cuscatlán"
+                }
+        ],
+        "programa": [
+                [
+                        "8:00 PM",
+                        "🥂",
+                        "Bienvenida y cóctel"
+                ],
+                [
+                        "8:45 PM",
+                        "🍽️",
+                        "Cena"
+                ],
+                [
+                        "9:30 PM",
+                        "🎂",
+                        "Pastel y brindis"
+                ],
+                [
+                        "10:00 PM",
+                        "📸",
+                        "Photo booth"
+                ],
+                [
+                        "10:30 PM",
+                        "🎶",
+                        "DJ y baile"
+                ]
+        ],
+        "galeria": [
+                "img/demos/c_g2.jpg",
+                "img/demos/c_g1.jpg",
+                "img/demos/c_g3.jpg",
+                "img/demos/c_g5.jpg",
+                "img/demos/c_g4.jpg"
+        ],
+        "particula": "✨",
+        "cantidadParticulas": 14
+};
+    </script>
+</head>
+
+<body>
+
+    <div class="barra-demo">
+        <a href="index.html" class="volver">← AYLON</a>
+        <span>✨ Esta es una invitación de muestra</span>
+        <a href="#" class="pedir" data-cotizar>Quiero una así</a>
+    </div>
+
+    <div id="sobre">
+        <div>
+            <div class="sello">🥂</div>
+            <small>Celebremos mis 25</small>
+            <h1 class="neon">Daniela</h1>
+            <button id="abrir">Entrar a la fiesta ✨</button>
+        </div>
+    </div>
+    <div id="lluvia" aria-hidden="true"></div>
+
+    <audio id="musica" src="audio/musica-cumple.m4a" loop preload="none"></audio>
+    <button id="boton-musica" aria-label="Reproducir música">♫</button>
+
+    <main>
+        <header class="escena">
+            <span class="numero" aria-hidden="true">25</span>
+            <div class="revelar">
+                <div class="aro"><img src="img/demos/c_hero.jpg" alt=""></div>
+                <small>Celebremos mis 25</small>
+                <h1 class="neon-oro">Daniela</h1>
+                <p class="sub">SÁBADO 15 · MAYO · 8 PM</p>
+                <p class="frase">Un año más de vida, risas y sueños cumplidos. Quiero celebrarlo con las personas que hacen especial cada día.</p>
+                <div class="acciones">
+                    <a href="#rsvp" class="boton">Confirmar asistencia</a>
+                    <a href="#" id="calendario" class="boton linea">📅 Agregar al calendario</a>
+                </div>
+            </div>
+        </header>
+
+        <section class="carrete-sec">
+            <div class="seccion-titulo revelar"><h2>Mi carrete de fotos</h2><p>Toca una foto para verla en grande. Comparte las tuyas con <b>#Dani25</b></p></div>
+            <div id="galeria" data-estilo="carrete"></div>
+        </section>
+
+        <section>
+            <div class="envoltura">
+                <div class="seccion-titulo revelar"><h2>Faltan</h2></div>
+                <div class="cuenta revelar">
+                    <div class="tarjeta-suave"><b class="c-d">0</b><small>Días</small></div>
+                    <div class="tarjeta-suave"><b class="c-h">00</b><small>Horas</small></div>
+                    <div class="tarjeta-suave"><b class="c-m">00</b><small>Min</small></div>
+                    <div class="tarjeta-suave"><b class="c-s">00</b><small>Seg</small></div>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <div class="envoltura">
+                <div class="seccion-titulo revelar"><h2>La noche</h2><p>Así viviremos la fiesta.</p></div>
+                <ol id="programa"></ol>
+            </div>
+        </section>
+
+        <section>
+            <div class="envoltura">
+                <div class="seccion-titulo revelar"><h2>¿Dónde?</h2></div>
+                <div id="itinerario"></div>
+            </div>
+        </section>
+
+        <section>
+            <div class="envoltura dos">
+                <div class="tarjeta-suave revelar">
+                    <span class="grande">🖤</span><h3>Black &amp; Gold</h3>
+                    <p>Ven de negro o dorado para la foto grupal.</p>
+                    <div class="colores"><i style="background:#000"></i><i style="background:#e0b85e"></i><i style="background:#f3ece0"></i></div>
+                </div>
+                <div class="tarjeta-suave revelar">
+                    <span class="grande">💌</span><h3>Lluvia de sobres</h3>
+                    <p>Tu compañía es el mejor regalo. Si quieres tener un detalle, habrá una caja para sobres en la entrada.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="rsvp" class="">
+            <div class="envoltura">
+                <div class="seccion-titulo revelar"><h2 class="letra">Confirma tu asistencia</h2><p>Tu respuesta llega directo por WhatsApp.</p></div>
+                <form id="confirmar" class="tarjeta-suave revelar">
+                    <label>Tu nombre
+                        <input type="text" name="nombre" placeholder="Ej. Familia Hernández" autocomplete="name">
+                    </label>
+                    <div class="opciones" role="radiogroup" aria-label="¿Asistirás?">
+                        <label><input type="radio" name="asiste" value="si" checked><span>¡Sí, ahí estaré!</span></label>
+                        <label><input type="radio" name="asiste" value="no"><span>No podré ir</span></label>
+                    </div>
+                    <label id="campo-personas">¿Cuántas personas?
+                        <select name="personas"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option></select>
+                    </label>
+                    <label>Mensaje (opcional)
+                        <textarea name="mensaje" rows="3" placeholder="Escribe unas palabras…"></textarea>
+                    </label>
+                    <button class="boton" type="submit">Enviar confirmación</button>
+                    <p id="gracias" hidden>¡Gracias! Se abrió WhatsApp con tu confirmación.</p>
+                    <p class="nota">En la demo la respuesta llega a AYLON. En tu invitación, te llega a ti.</p>
+                </form>
+            </div>
+        </section>
+
+        <section class="final">
+            <div class="envoltura revelar">
+                <h2 class="neon-oro">¡Te espero para brindar!</h2>
+                <p>Será una noche de brillo, música y buena compañía.</p>
+                <a href="#rsvp" class="boton">Confirmar asistencia</a>
+                <span class="hecho">Invitación hecha por <a href="#" data-cotizar>AYLON · Eventos &amp; diseño creativo</a></span>
+            </div>
+        </section>
+    </main>
+
+    <div id="visor" role="dialog" aria-label="Foto en grande">
+        <button id="visor-x" aria-label="Cerrar">×</button>
+        <button id="visor-ant" aria-label="Foto anterior">‹</button>
+        <img id="visor-img" src="" alt="">
+        <button id="visor-sig" aria-label="Foto siguiente">›</button>
+    </div>
+
+    <script src="js/config.js"></script>
+    <script src="js/demo.js"></script>
+</body>
+</html>

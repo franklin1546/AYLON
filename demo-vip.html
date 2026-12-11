@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Andrés 30 · VIP Night | Demo AYLON</title>
+    <meta name="description" content="Demo de invitación web interactiva hecha por AYLON.">
+    <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="css/demo.css">
+
+    <!-- Diseño propio de esta demo -->
+    <style>
+@font-face { font-family: "Cardo"; src: url("fonts/cardo.woff") format("woff"); font-display: swap; }
+@font-face { font-family: "Cardo"; src: url("fonts/cardo-italic.woff") format("woff"); font-style: italic; font-display: swap; }
+@font-face { font-family: "Anton"; src: url("fonts/anton.woff") format("woff"); font-display: swap; }
+@font-face { font-family: "LoraR"; src: url("fonts/lora.woff") format("woff"); font-weight: 400 700; font-display: swap; }
+
+:root { --fondo:#07090f; --tinta:#e8ecf4; --titulo:#ffffff; --suave:#9aa4b8; --acento:#e3b64c; --boton-texto:#0a0c12; --tarjeta:#0f1420; --borde:#1f2a40; --particula:#3d6be0; --azul:#2d5be3; }
+.letra, h2, h3 { font-family: "Anton", Impact, sans-serif; font-style: normal; font-weight: 400; letter-spacing: 2px; text-transform: uppercase; }
+.seccion-titulo h2 { font-size: clamp(34px, 5vw, 52px); }
+.seccion-titulo::after { content: "★ ★ ★"; letter-spacing: 6px; }
+
+/* entrada: boleto que se rompe */
+#sobre { background: radial-gradient(circle at 50% 40%, #13203f, #03050a); }
+.boleto { display: grid; grid-template-columns: 1fr 120px; width: min(560px, 90vw); color: #0a0c12; transition: transform 1s ease, opacity 1s; }
+.boleto .cuerpo { position: relative; padding: 34px 28px; text-align: left; background: linear-gradient(135deg, #f6d77e, #e3b64c 60%, #b98a22); border-radius: 14px 0 0 14px; }
+.boleto .talon { display: grid; place-items: center; background: #f6d77e; border-radius: 0 14px 14px 0; border-left: 3px dashed #0a0c12; writing-mode: vertical-rl; font-family: "Anton", sans-serif; letter-spacing: 6px; font-size: 20px; transition: transform 1s ease; }
+.boleto small { font-weight: 700; letter-spacing: 4px; font-size: 11px; }
+.boleto h1 { font-family: "Anton", sans-serif; font-size: clamp(54px, 10vw, 84px); line-height: .9; margin: 6px 0 18px; }
+#abrir { background: #0a0c12; color: #f6d77e; }
+.abierta .boleto .talon { transform: translate(60px, 30px) rotate(18deg); }
+.abierta .boleto { opacity: 0; transform: scale(.9); }
+.abierta #sobre { transform: none; }
+
+.vip-portada { min-height: 100vh; display: grid; grid-template-columns: 1.1fr .9fr; align-items: center; gap: 40px; padding: 100px 0 50px; }
+.vip-texto small { color: var(--acento); letter-spacing: 6px; font-weight: 700; font-size: 12px; }
+.vip-texto h1 { font-family: "Anton", sans-serif; font-weight: 400; font-size: clamp(80px, 13vw, 190px); line-height: .85; margin: 8px 0; color: #fff; }
+.vip-texto h1 span { color: transparent; -webkit-text-stroke: 2px var(--acento); }
+.vip-texto .frase { text-align: left; margin: 14px 0 24px; max-width: 480px; }
+.fila-boleto { display: grid; grid-template-columns: repeat(3, 1fr); border: 1.5px solid var(--acento); border-radius: 14px; overflow: hidden; }
+.fila-boleto div { padding: 14px 16px; border-right: 1.5px dashed var(--acento); }
+.fila-boleto div:last-child { border: 0; }
+.fila-boleto small { display: block; font-size: 10px; letter-spacing: 3px; color: var(--suave); }
+.fila-boleto b { font-family: "Anton", sans-serif; font-weight: 400; font-size: 22px; letter-spacing: 1px; color: var(--acento); }
+.codigo { height: 46px; margin-top: 16px; background: repeating-linear-gradient(90deg, #e8ecf4 0 2px, transparent 2px 5px, #e8ecf4 5px 6px, transparent 6px 10px, #e8ecf4 10px 13px, transparent 13px 15px); opacity: .8; max-width: 320px; }
+.acciones { justify-content: flex-start; }
+.vip-foto { position: relative; }
+.vip-foto img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 20px; filter: contrast(1.05); }
+.vip-foto::before { content: ""; position: absolute; inset: -12px 12px 12px -12px; border: 2px solid var(--azul); border-radius: 22px; z-index: -1; }
+.vip-foto .chapa { position: absolute; right: -16px; bottom: 30px; display: grid; place-items: center; width: 120px; height: 120px; border-radius: 50%; background: var(--acento); color: #0a0c12; font-family: "Anton", sans-serif; font-size: 52px; transform: rotate(12deg); box-shadow: 0 10px 30px rgba(0,0,0,.5); }
+
+/* cuenta tipo reloj digital */
+.cuenta div { background: #000; border: 1px solid var(--borde); border-radius: 10px; }
+.cuenta b { font-family: "Anton", sans-serif; font-weight: 400; font-size: 52px; color: #fff; text-shadow: 0 0 14px rgba(45,91,227,.9); }
+
+/* programa estilo cartel de concierto */
+#programa { max-width: 640px; }
+#programa::before { display: none; }
+#programa li { grid-template-columns: 110px 50px 1fr; padding: 14px 0; border-bottom: 1px solid var(--borde); margin: 0; }
+.p-hora { text-align: left; font-family: "Anton", sans-serif; font-weight: 400; font-size: 20px; color: var(--acento); }
+.p-punto { border: 0; background: transparent; box-shadow: none; }
+.p-texto { font-family: "Anton", sans-serif; font-style: normal; text-transform: uppercase; letter-spacing: 2px; font-size: 24px; color: #fff; }
+
+#galeria { grid-template-columns: repeat(3, 1fr); }
+#galeria .foto { border-radius: 14px; filter: grayscale(.25); transition: filter .3s; }
+#galeria .foto:hover { filter: none; }
+
+.momento { border: 1.5px dashed var(--acento); }
+.boton { text-transform: uppercase; letter-spacing: 1px; }
+#confirmar { border: 1.5px solid var(--acento); }
+.final h2 { font-size: clamp(40px, 7vw, 80px); }
+
+@media (max-width: 820px) {
+    .vip-portada { grid-template-columns: 1fr; padding-top: 80px; }
+    .vip-foto { order: -1; width: 82%; margin: 0 auto; }
+    .vip-foto .chapa { width: 86px; height: 86px; font-size: 38px; right: -10px; }
+    .fila-boleto b { font-size: 14px; letter-spacing: 0; } .fila-boleto div { padding: 9px 8px; } .fila-boleto small { font-size: 9px; letter-spacing: 1px; }
+    .cuenta b { font-size: 34px; }
+    #programa li { grid-template-columns: 84px 40px 1fr; } .p-texto { font-size: 18px; } .p-hora { font-size: 16px; }
+    #galeria { grid-template-columns: 1fr 1fr; }
+}
+
+    </style>
+
+    <!-- =========================================================
+         DATOS DE ESTA INVITACIÓN (nombres, fecha, lugares, fotos)
+         Cambia lo que está entre comillas.
+    ========================================================== -->
+    <script>
+        window.DEMO = {
+        "tituloPestana": "Andrés 30 · VIP Night | Demo AYLON",
+        "nombreCorto": "Cumpleaños 30 de Andrés",
+        "nombreDemo": "Cumpleaños · Boleto VIP",
+        "fechaISO": "2027-10-16T21:00:00-06:00",
+        "momentos": [
+                {
+                        "icono": "🎟️",
+                        "titulo": "VIP Night",
+                        "hora": "9:00 P. M.",
+                        "lugar": "Sky Lounge",
+                        "direccion": "Cojutepeque, Cuscatlán"
+                }
+        ],
+        "programa": [
+                [
+                        "9:00 PM",
+                        "🎟️",
+                        "Puertas abiertas"
+                ],
+                [
+                        "9:30 PM",
+                        "🍸",
+                        "Open bar"
+                ],
+                [
+                        "10:30 PM",
+                        "🎂",
+                        "Pastel y brindis"
+                ],
+                [
+                        "11:00 PM",
+                        "🎧",
+                        "DJ set"
+                ],
+                [
+                        "1:00 AM",
+                        "🌙",
+                        "After"
+                ]
+        ],
+        "galeria": [
+                "img/demos/v_g1.jpg",
+                "img/demos/v_g2.jpg",
+                "img/demos/v_g3.jpg"
+        ],
+        "particula": "✦",
+        "cantidadParticulas": 10
+};
+    </script>
+</head>
+
+<body>
+
+    <div class="barra-demo">
+        <a href="index.html" class="volver">← AYLON</a>
+        <span>✨ Esta es una invitación de muestra</span>
+        <a href="#" class="pedir" data-cotizar>Quiero una así</a>
+    </div>
+
+    <div id="sobre">
+        <div class="boleto">
+            <div class="cuerpo">
+                <small>ACCESO VIP · INVITACIÓN PERSONAL</small>
+                <h1>ANDRÉS<br>30</h1>
+                <button id="abrir">Usar mi boleto 🎟️</button>
+            </div>
+            <div class="talon">ADMIT ONE</div>
+        </div>
+    </div>
+    <div id="lluvia" aria-hidden="true"></div>
+
+    <audio id="musica" src="audio/musica-vip.m4a" loop preload="none"></audio>
+    <button id="boton-musica" aria-label="Reproducir música">♫</button>
+
+    <main>
+        <header class="vip-portada envoltura">
+            <div class="vip-texto revelar">
+                <small>VIP NIGHT · 30 AÑOS</small>
+                <h1>ANDRÉS<br><span>XXX</span></h1>
+                <p class="frase">Tres décadas merecen una noche a la altura. Estás en la lista: ven a celebrar con música, brindis y la mejor compañía.</p>
+                <div class="fila-boleto">
+                    <div><small>FECHA</small><b>SÁB 16 OCT</b></div>
+                    <div><small>HORA</small><b>9:00 PM</b></div>
+                    <div><small>LUGAR</small><b>SKY LOUNGE</b></div>
+                </div>
+                <div class="codigo" aria-hidden="true"></div>
+                <div class="acciones" style="margin-top:22px">
+                    <a href="#rsvp" class="boton">Reservar mi lugar</a>
+                    <a href="#" id="calendario" class="boton linea">📅 Al calendario</a>
+                </div>
+            </div>
+            <div class="vip-foto revelar">
+                <img src="img/demos/v_hero.jpg" alt="">
+                <span class="chapa">30</span>
+            </div>
+        </header>
+
+        <section>
+            <div class="envoltura">
+                <div class="seccion-titulo revelar"><h2>Countdown</h2><p>Para que se abran las puertas.</p></div>
+                <div class="cuenta revelar">
+                    <div class="tarjeta-suave"><b class="c-d">0</b><small>Días</small></div>
+                    <div class="tarjeta-suave"><b class="c-h">00</b><small>Horas</small></div>
+                    <div class="tarjeta-suave"><b class="c-m">00</b><small>Min</small></div>
+                    <div class="tarjeta-suave"><b class="c-s">00</b><small>Seg</small></div>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <div class="envoltura">
+                <div class="seccion-titulo revelar"><h2>Line-up de la noche</h2></div>
+                <ol id="programa"></ol>
+            </div>
+        </section>
+
+        <section>
+            <div class="envoltura">
+                <div class="seccion-titulo revelar"><h2>Ubicación</h2></div>
+                <div id="itinerario"></div>
+            </div>
+        </section>
+
+        <section>
+            <div class="envoltura">
+                <div class="seccion-titulo revelar"><h2>Mood</h2><p>Dress code <b>All Black</b> · Toca las fotos para verlas en grande.</p></div>
+                <div id="galeria" data-estilo="cuadricula"></div>
+            </div>
+        </section>
+
+        <section id="rsvp" class="">
+            <div class="envoltura">
+                <div class="seccion-titulo revelar"><h2 class="letra">Lista VIP</h2><p>Confirma y te apuntamos en la lista de la entrada.</p></div>
+                <form id="confirmar" class="tarjeta-suave revelar">
+                    <label>Tu nombre
+                        <input type="text" name="nombre" placeholder="Ej. Familia Hernández" autocomplete="name">
+                    </label>
+                    <div class="opciones" role="radiogroup" aria-label="¿Asistirás?">
+                        <label><input type="radio" name="asiste" value="si" checked><span>Voy 🔥</span></label>
+                        <label><input type="radio" name="asiste" value="no"><span>No puedo</span></label>
+                    </div>
+                    <label id="campo-personas">¿Cuántas personas?
+                        <select name="personas"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option></select>
+                    </label>
+                    <label>Mensaje (opcional)
+                        <textarea name="mensaje" rows="3" placeholder="Escribe unas palabras…"></textarea>
+                    </label>
+                    <button class="boton" type="submit">Apuntarme en la lista</button>
+                    <p id="gracias" hidden>¡Gracias! Se abrió WhatsApp con tu confirmación.</p>
+                    <p class="nota">En la demo la respuesta llega a AYLON. En tu invitación, te llega a ti.</p>
+                </form>
+            </div>
+        </section>
+
+        <section class="final">
+            <div class="envoltura revelar">
+                <h2>NOS VEMOS EN LA PISTA</h2>
+                <p>Sin ti, la fiesta no es la misma.</p>
+                <span class="hecho">Invitación hecha por <a href="#" data-cotizar>AYLON · Eventos &amp; diseño creativo</a></span>
+            </div>
+        </section>
+    </main>
+
+    <div id="visor" role="dialog" aria-label="Foto en grande">
+        <button id="visor-x" aria-label="Cerrar">×</button>
+        <button id="visor-ant" aria-label="Foto anterior">‹</button>
+        <img id="visor-img" src="" alt="">
+        <button id="visor-sig" aria-label="Foto siguiente">›</button>
+    </div>
+
+    <script src="js/config.js"></script>
+    <script src="js/demo.js"></script>
+</body>
+</html>
